@@ -1,0 +1,18 @@
+namespace unit_convert_blood
+
+pub fn km_to_miles(km: f64) -> f64 { km * 0.621371 }
+pub fn c_to_f(c: f64) -> f64 { c * 9.0 / 5.0 + 32.0 }
+pub fn kg_to_lb(kg: f64) -> f64 { kg * 2.20462 }
+
+pub fn main() needs { std.sys.Stdio, std.sys.Env } fails { std.sys.IoError } {
+    let args = std.os.args()
+    let v = if args.len() > 0 { std.num.parse_f64(args[0]) ?? 100.0 } else { 100.0 }
+    std.sys.Stdio.write_out("${v} km = ${km_to_miles(v)} miles\n")?
+    std.sys.Stdio.write_out("${v} C = ${c_to_f(v)} F\n")?
+    std.sys.Stdio.write_out("${v} kg = ${kg_to_lb(v)} lb\n")?
+}
+
+test "converts" {
+    assert c_to_f(100.0) == 212.0
+    assert km_to_miles(0.0) == 0.0
+}
